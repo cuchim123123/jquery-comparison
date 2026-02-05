@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admin Dashboard - JS Comparison Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Prism.js Syntax Highlighting (Tomorrow Night theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Student Admin Dashboard</h1>
+            <p class="version-badge" id="version-badge">Loading...</p>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel: Dashboard -->
+            <section class="dashboard-panel">
+                <div class="panel-header" id="dashboard-header">
+                    <h2>Manage Students</h2>
+                    <button class="collapse-btn" id="dashboard-collapse-btn">Collapse</button>
+                </div>
+                <div class="panel-content" id="dashboard-content">
+
+                <!-- Add Student Form -->
+                <div class="form-section">
+                    <h3>Add New Student</h3>
+                    <!-- Status Message (above form like login pages) -->
+                    <div id="status-message" class="status-message"></div>
+                    <input type="text" id="student-name" placeholder="Student Name" required minlength="2" maxlength="50">
+                    <input type="email" id="student-email" placeholder="Email" required>
+                    <select id="student-grade" required>
+                        <option value="">Select Grade</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                        <option value="D">Grade D</option>
+                    </select>
+                    <button id="add-student-btn" class="btn primary">+ Add Student</button>
+                </div>
+
+                <!-- Search -->
+                <div class="search-section">
+                    <input type="text" id="search-input" placeholder="Search students...">
+                </div>
+
+                <!-- Student List -->
+                <div class="student-list-section">
+                    <h3>Student List <span id="student-count">(0)</span></h3>
+                    <ul id="student-list">
+                        <!-- Students will be added here -->
+                    </ul>
+                    <p id="no-results" class="no-results hidden">No students found matching your search.</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions-section">
+                    <button id="clear-all-btn" class="btn danger">Clear All</button>
+                    <button id="toggle-stats-btn" class="btn">Toggle Stats</button>
+                </div>
+
+                <!-- Stats Panel -->
+                <div id="stats-panel" class="stats-panel hidden">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Total</span>
+                            <span class="stat-value" id="stat-total">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Grade A</span>
+                            <span class="stat-value" id="stat-a">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Grade B</span>
+                            <span class="stat-value" id="stat-b">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Grade C/D</span>
+                            <span class="stat-value" id="stat-c">0</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Code Comparison -->
+            <section class="code-panel" id="code-panel">
+                <div class="panel-header" id="code-header">
+                    <h2>Code Comparison</h2>
+                    <div>
+                        <button class="collapse-btn" id="code-collapse-btn">Collapse</button>
+                        <button id="fullscreen-btn" class="fullscreen-btn">Fullscreen</button>
+                    </div>
+                </div>
+                <div class="panel-content" id="code-content">
+                <p class="code-intro">Click a feature to see how it's implemented:</p>
+                
+                <ul class="feature-list">
+                    <li class="feature-item" data-feature="initDashboard">1. Initialize Dashboard</li>
+                    <li class="feature-item" data-feature="countByGrade">2. Count Students by Grade</li>
+                    <li class="feature-item" data-feature="addStudentBtn">3. Add Student Button</li>
+                    <li class="feature-item" data-feature="formInputs">4. Read & Clear Form Inputs</li>
+                    <li class="feature-item" data-feature="createRow">5. Create Student Row</li>
+                    <li class="feature-item" data-feature="deleteStudent">6. Delete Student / Clear All</li>
+                    <li class="feature-item" data-feature="toggleStats">7. Toggle Stats Panel</li>
+                    <li class="feature-item" data-feature="showHideResults">8. Show/Hide Search Results</li>
+                    <li class="feature-item" data-feature="loopStudents">9. Loop Through Students</li>
+                    <li class="feature-item" data-feature="searchByName">10. Search Students by Name</li>
+                    <li class="feature-item" data-feature="handleDelete">11. Handle Delete Buttons</li>
+                    <li class="feature-item" data-feature="fadeEffects">12. Fade Effects</li>
+                </ul>
+
+                <div class="code-display">
+                    <div class="code-block">
+                        <h4>Vanilla JavaScript</h4>
+                        <pre><code class="language-javascript" id="vanilla-code">// Select a feature above</code></pre>
+                    </div>
+                    <div class="code-block">
+                        <h4>jQuery</h4>
+                        <pre><code class="language-javascript" id="jquery-code">// Select a feature above</code></pre>
+                    </div>
+                </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ================================================
+         SWITCH BETWEEN VERSIONS:
+         1. Uncomment jQuery below if using jquery/app.js
+         2. Change "vanilla" to "jquery" in the app.js path
+         ================================================ -->
+    
+    <!-- jQuery (uncomment for jQuery version) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Shared Code Examples (for comparison panel) -->
+    <script src="code-examples.js"></script>
+    
+    <!-- Main App (change "vanilla" to "jquery" to switch) -->
+    <script src="jquery/app.js"></script>
+</body>
+</html>
