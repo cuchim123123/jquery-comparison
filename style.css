@@ -1,9 +1,13 @@
-/* Student Admin Dashboard - Glassmorphism Theme */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
 }
 
 :root {
@@ -33,6 +37,18 @@
     --code-text: #e2e8f0;
 }
 
+html, body {
+    overflow: -moz-scrollbars-none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+    background: transparent;
+}
+
 body {
     font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     background: #0fb3bc;
@@ -40,6 +56,12 @@ body {
     background-attachment: fixed;
     min-height: 100vh;
     padding: 24px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
 }
 
 .container {
@@ -322,6 +344,97 @@ body {
     box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
 }
 
+/* Edit Button */
+.edit-btn {
+    background: var(--info);
+    border: 1px solid var(--glass-border-light);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background: #60a5fa;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+/* Edit Form (inline editing) */
+.edit-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.edit-form input,
+.edit-form select {
+    padding: 8px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: var(--glass-bg-light);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.edit-form input:focus,
+.edit-form select:focus {
+    outline: none;
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-strong);
+}
+
+.edit-form .edit-name {
+    flex: 1;
+    min-width: 120px;
+}
+
+.edit-form .edit-email {
+    flex: 1;
+    min-width: 150px;
+}
+
+.edit-form .edit-grade {
+    width: 100px;
+}
+
+.save-btn {
+    background: var(--success);
+    border: 1px solid var(--glass-border-light);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.save-btn:hover {
+    background: var(--success-light);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.cancel-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.cancel-btn:hover {
+    background: var(--glass-bg-strong);
+}
+
+#student-list li.editing {
+    background: var(--glass-bg-strong);
+    border-left-color: var(--warning);
+}
+
 /* Actions Section */
 .actions-section {
     display: flex;
@@ -517,6 +630,7 @@ body {
     z-index: 1000;
     border-radius: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     margin: 0;
     padding: 28px;
     background: #3b6d99;

@@ -1,8 +1,3 @@
-/**
- * VANILLA JS - Main App
- * Student Admin Dashboard
- */
-
 document.addEventListener('DOMContentLoaded', () => {
     // Set version badge
     document.getElementById('version-badge').textContent = 'Vanilla JS Version';
@@ -13,13 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initClearAll();
     initToggleStats();
     initDeleteStudent();
+    initEditStudent();
     initCodeComparison();
     initCollapsePanels();
 
     // Add sample students
-    addStudent('John Doe', 'john@email.com', 'A');
-    addStudent('Jane Smith', 'jane@email.com', 'B');
-    addStudent('Bob Wilson', 'bob@email.com', 'A');
+    addStudent('Wxrdie', 'wxrdie@email.com', 'A');
+    addStudent('MCK', 'mck@email.com', 'C');
+    addStudent('Tlinh', 'tlinh@email.com', 'B');
 
     showStatus('Dashboard ready!', 'success');
 });
@@ -37,6 +33,7 @@ function addStudent(name, email, grade) {
             <span class="student-email">${email}</span>
         </div>
         <span class="student-grade">Grade ${grade}</span>
+        <button class="edit-btn">Edit</button>
         <button class="delete-btn">Delete</button>`;
     list.appendChild(li);
     updateStats();
@@ -166,6 +163,99 @@ function initDeleteStudent() {
             e.target.parentElement.remove();
             updateStats();
             showStatus('Student deleted', 'success');
+        }
+    });
+}
+
+function initEditStudent() {
+    // Event delegation for edit buttons
+    document.getElementById('student-list').addEventListener('click', (e) => {
+        if (e.target.classList.contains('edit-btn')) {
+            const li = e.target.parentElement;
+            const nameEl = li.querySelector('.student-name');
+            const emailEl = li.querySelector('.student-email');
+            const gradeEl = li.querySelector('.student-grade');
+            
+            const currentName = nameEl.textContent;
+            const currentEmail = emailEl.textContent;
+            const currentGrade = li.getAttribute('data-grade');
+            
+            // Replace content with edit form
+            li.innerHTML = `
+                <div class="edit-form">
+                    <input type="text" class="edit-name" value="${currentName}" placeholder="Name">
+                    <input type="email" class="edit-email" value="${currentEmail}" placeholder="Email">
+                    <select class="edit-grade">
+                        <option value="A" ${currentGrade === 'A' ? 'selected' : ''}>Grade A</option>
+                        <option value="B" ${currentGrade === 'B' ? 'selected' : ''}>Grade B</option>
+                        <option value="C" ${currentGrade === 'C' ? 'selected' : ''}>Grade C</option>
+                        <option value="D" ${currentGrade === 'D' ? 'selected' : ''}>Grade D</option>
+                    </select>
+                    <button class="save-btn">Save</button>
+                    <button class="cancel-btn">Cancel</button>
+                </div>`;
+            
+            // Store original values for cancel
+            li.setAttribute('data-original-name', currentName);
+            li.setAttribute('data-original-email', currentEmail);
+            li.setAttribute('data-original-grade', currentGrade);
+            li.classList.add('editing');
+        }
+        
+        // Save edited student
+        if (e.target.classList.contains('save-btn')) {
+            const li = e.target.closest('li');
+            const name = li.querySelector('.edit-name').value.trim();
+            const email = li.querySelector('.edit-email').value.trim();
+            const grade = li.querySelector('.edit-grade').value;
+            
+            if (name.length < 2) {
+                showStatus('Name must be at least 2 characters', 'error');
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showStatus('Please enter a valid email', 'error');
+                return;
+            }
+            
+            // Update the student row
+            li.className = 'grade-' + grade;
+            li.setAttribute('data-grade', grade);
+            li.innerHTML = `
+                <div class="student-info">
+                    <span class="student-name">${name}</span>
+                    <span class="student-email">${email}</span>
+                </div>
+                <span class="student-grade">Grade ${grade}</span>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>`;
+            
+            updateStats();
+            showStatus('Student updated!', 'success');
+        }
+        
+        // Cancel editing
+        if (e.target.classList.contains('cancel-btn')) {
+            const li = e.target.closest('li');
+            const name = li.getAttribute('data-original-name');
+            const email = li.getAttribute('data-original-email');
+            const grade = li.getAttribute('data-original-grade');
+            
+            li.className = 'grade-' + grade;
+            li.setAttribute('data-grade', grade);
+            li.innerHTML = `
+                <div class="student-info">
+                    <span class="student-name">${name}</span>
+                    <span class="student-email">${email}</span>
+                </div>
+                <span class="student-grade">Grade ${grade}</span>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>`;
+            
+            li.classList.remove('editing');
+            showStatus('Edit cancelled', 'success');
         }
     });
 }

@@ -1,8 +1,3 @@
-/**
- * JQUERY - Main App
- * Student Admin Dashboard
- */
-
 $(document).ready(() => {
     // Set version badge
     $('#version-badge').text('jQuery Version');
@@ -13,13 +8,14 @@ $(document).ready(() => {
     initClearAll();
     initToggleStats();
     initDeleteStudent();
+    initEditStudent();
     initCodeComparison();
     initCollapsePanels();
 
     // Add sample students
-    addStudent('John Doe', 'john@email.com', 'A');
-    addStudent('Jane Smith', 'jane@email.com', 'B');
-    addStudent('Bob Wilson', 'bob@email.com', 'A');
+    addStudent('Wxrdie', 'wxrdie@email.com', 'A');
+    addStudent('MCK', 'mck@email.com', 'C');
+    addStudent('Tlinh', 'tlinh@email.com', 'B');
 
     showStatus('Dashboard ready!', 'success');
 });
@@ -36,6 +32,7 @@ function addStudent(name, email, grade) {
             <span class="student-email">${email}</span>
         </div>
         <span class="student-grade">Grade ${grade}</span>
+        <button class="edit-btn">Edit</button>
         <button class="delete-btn">Delete</button>`);
     $('#student-list').append($li);
     updateStats();
@@ -161,6 +158,93 @@ function initDeleteStudent() {
         $(this).parent().remove();
         updateStats();
         showStatus('Student deleted', 'success');
+    });
+}
+
+function initEditStudent() {
+    // Event delegation for edit buttons
+    $('#student-list').on('click', '.edit-btn', function() {
+        const $li = $(this).parent();
+        const currentName = $li.find('.student-name').text();
+        const currentEmail = $li.find('.student-email').text();
+        const currentGrade = $li.data('grade');
+        
+        // Replace content with edit form
+        $li.html(`
+            <div class="edit-form">
+                <input type="text" class="edit-name" value="${currentName}" placeholder="Name">
+                <input type="email" class="edit-email" value="${currentEmail}" placeholder="Email">
+                <select class="edit-grade">
+                    <option value="A" ${currentGrade === 'A' ? 'selected' : ''}>Grade A</option>
+                    <option value="B" ${currentGrade === 'B' ? 'selected' : ''}>Grade B</option>
+                    <option value="C" ${currentGrade === 'C' ? 'selected' : ''}>Grade C</option>
+                    <option value="D" ${currentGrade === 'D' ? 'selected' : ''}>Grade D</option>
+                </select>
+                <button class="save-btn">Save</button>
+                <button class="cancel-btn">Cancel</button>
+            </div>`);
+        
+        // Store original values for cancel
+        $li.data('original-name', currentName);
+        $li.data('original-email', currentEmail);
+        $li.data('original-grade', currentGrade);
+        $li.addClass('editing');
+    });
+    
+    // Save edited student
+    $('#student-list').on('click', '.save-btn', function() {
+        const $li = $(this).closest('li');
+        const name = $li.find('.edit-name').val().trim();
+        const email = $li.find('.edit-email').val().trim();
+        const grade = $li.find('.edit-grade').val();
+        
+        if (name.length < 2) {
+            showStatus('Name must be at least 2 characters', 'error');
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showStatus('Please enter a valid email', 'error');
+            return;
+        }
+        
+        // Update the student row
+        $li.removeClass().addClass('grade-' + grade);
+        $li.attr('data-grade', grade);
+        $li.html(`
+            <div class="student-info">
+                <span class="student-name">${name}</span>
+                <span class="student-email">${email}</span>
+            </div>
+            <span class="student-grade">Grade ${grade}</span>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>`);
+        
+        updateStats();
+        showStatus('Student updated!', 'success');
+    });
+    
+    // Cancel editing
+    $('#student-list').on('click', '.cancel-btn', function() {
+        const $li = $(this).closest('li');
+        const name = $li.data('original-name');
+        const email = $li.data('original-email');
+        const grade = $li.data('original-grade');
+        
+        $li.removeClass().addClass('grade-' + grade);
+        $li.attr('data-grade', grade);
+        $li.html(`
+            <div class="student-info">
+                <span class="student-name">${name}</span>
+                <span class="student-email">${email}</span>
+            </div>
+            <span class="student-grade">Grade ${grade}</span>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>`);
+        
+        $li.removeClass('editing');
+        showStatus('Edit cancelled', 'success');
     });
 }
 
